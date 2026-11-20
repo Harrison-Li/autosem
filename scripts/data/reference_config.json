@@ -1,0 +1,86 @@
+{
+  "num_images": 24,
+  "seed": 20261113,
+  "width": 640,
+  "height": 640,
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "particle_count_range": [
+    450,
+    600
+  ],
+  "median_diameter_px_range": [
+    21,
+    25
+  ],
+  "diameter_log_sigma_range": [
+    0.35,
+    0.5
+  ],
+  "diameter_px_limits": [
+    7,
+    65
+  ],
+  "distribution_modes": [
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "dispersed",
+    "dispersed",
+    "clustered",
+    "gradient"
+  ],
+  "scene_profiles": [
+    "granular",
+    "rounded_grains",
+    "rounded_grains",
+    "spheres",
+    "rough_spheres",
+    "rounded_cubes",
+    "rod_domains",
+    "mixed_rod_domains",
+    "stacked_rod_domains"
+  ],
+  "size_multiplier_range": [
+    0.9,
+    8.0
+  ],
+  "density_multiplier_range": [
+    0.22,
+    0.95
+  ],
+  "electron_count_range": [
+    700,
+    5000
+  ],
+  "read_noise_range": [
+    0.5,
+    2.0
+  ],
+  "diffuse_fraction": 0.65,
+  "attachment_probability": 0.3,
+  "minimum_center_separation_ratio": 0.72,
+  "foreground_fraction_range": [
+    0.07,
+    0.82
+  ],
+  "background_level_range": [
+    12,
+    70
+  ],
+  "particle_level_range": [
+    100,
+    185
+  ],
+  "blur_sigma_range": [
+    0.5,
+    1.3
+  ],
+  "max_attempts": 6
+}

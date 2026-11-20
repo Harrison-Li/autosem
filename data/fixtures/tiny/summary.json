@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "fingerprint": "071ef02d6836809adad7fd592945aa7871cb50e165b4f42b5327355191ca768c",
+  "split_counts": {
+    "train": 2,
+    "val": 1,
+    "test": 1
+  },
+  "source_images": 4,
+  "exported_images": 4,
+  "exported_instances": 8
+}

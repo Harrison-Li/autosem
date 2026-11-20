@@ -1,0 +1,12 @@
+{
+  "scene_id": "val_00",
+  "accepted": true,
+  "fingerprint": "071ef02d6836809adad7fd592945aa7871cb50e165b4f42b5327355191ca768c",
+  "split": "val",
+  "reasons": [],
+  "instances": 2,
+  "files_sha256": {
+    "val/val_00_img.png": "2a386812cf1cf817c6c5e62702edf01b703f9eaaf665eb619d3e448cc0c45ecb",
+    "val/val_00_masks.png": "25ed78f9b3ceebd0c5c4a52d38066e8fccb83d80babd8634bd5e6933a1920d8c"
+  }
+}

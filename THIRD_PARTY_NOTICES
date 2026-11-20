@@ -1,0 +1,21 @@
+Cellpose 3.1.1.3
+Source: https://github.com/MouseLand/cellpose
+Source copied from the previously validated Cellpose 3.1.1.3 distribution.
+Copyright and BSD 3-Clause license: src/autosem/models/cellpose/LICENSE
+Package imports and version lookup are localized to autosem.models.cellpose.
+The original license notice and all conditions continue to apply.
+
+SEM fine-tuned cyto3 checkpoint
+The SEM decoder was fine-tuned from the Cellpose cyto3 model.
+Upstream model: https://www.cellpose.org/models/cyto3
+The deployed SEM checkpoint is supplied separately. Its hash, training epoch
+and dataset fingerprint are recorded in weights/manifest.json.
+
+RapidOCR / ONNX Runtime / OpenCV
+Installed as dependencies, not modified or copied into this repository.
+Their respective upstream licenses continue to apply.
+
+SEM application integration
+The scale-bar detector and interface are adapted, with the user's authorization,
+from their existing SEM application. This notice does not grant an additional
+public redistribution license for that application or the new integration.

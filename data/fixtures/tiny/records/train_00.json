@@ -1,0 +1,12 @@
+{
+  "scene_id": "train_00",
+  "accepted": true,
+  "fingerprint": "071ef02d6836809adad7fd592945aa7871cb50e165b4f42b5327355191ca768c",
+  "split": "train",
+  "reasons": [],
+  "instances": 2,
+  "files_sha256": {
+    "train/train_00_img.png": "7881a1b52d757d661b7476693550cbe0599cb1a3acd654f00165ab3020643836",
+    "train/train_00_masks.png": "33df8032bf793490b7e2579d43216daceeee175c23b24139bdabf5cfe3aeb636"
+  }
+}

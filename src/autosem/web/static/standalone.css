@@ -1,0 +1,13 @@
+#connection-panel{margin:0 0 16px;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+#connection-panel.connected{border-color:#b9d9c9}
+#connection-panel h2,#connection-panel .connection-intro strong{display:block;font-size:13px;margin:0 0 8px;font-weight:600}
+#connection-panel p{font-size:11px;line-height:1.7;color:var(--muted)}
+#connection-panel .connection-row,#connection-panel .connection-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 8px}
+#connection-panel label{font-size:11px;color:var(--muted)}
+#backend-url{min-width:0;width:290px;max-width:100%;padding:8px 10px;min-height:36px;font-size:12px}
+#connection-note{overflow-wrap:anywhere}
+#connection-panel .local-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#connection-panel .local-json-label{display:inline-flex;position:relative;align-items:center;border:1px solid #d7dde6;border-radius:6px;padding:8px 11px;min-height:34px;color:var(--ink);cursor:pointer;overflow:hidden}
+#connection-panel .local-json-label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#connection-panel .local-json-label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:740px){#connection-panel{padding:15px}#connection-panel .connection-row,#connection-panel .connection-actions{align-items:stretch}#backend-url{flex:1 1 100%;width:100%}#connect-backend,#load-example{font-size:11px}.brand h1{font-size:15px}.model-tag{max-width:72px;overflow-wrap:anywhere}.status-pill{max-width:37%}}

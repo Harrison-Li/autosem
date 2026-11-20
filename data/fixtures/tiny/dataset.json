@@ -1,0 +1,15 @@
+{
+  "quality": "strict",
+  "channels": [
+    0,
+    0
+  ],
+  "image_filter": "_img",
+  "mask_filter": "_masks",
+  "min_train_masks": 1,
+  "instance_policy": "visible disks",
+  "quality_policy": "strict",
+  "id_policy": "consecutive",
+  "description": "Deterministic 64x64 synthetic test fixture",
+  "seed": 81
+}

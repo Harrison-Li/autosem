@@ -1,0 +1,1 @@
+{"scene_id": "test_00", "image": "test/test_00_img.png", "masks": "test/test_00_masks.png", "record": "records/test_00.json", "instances": 2, "source_directory": "test", "surface_profile": "synthetic_disks"}

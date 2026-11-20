@@ -1,0 +1,4 @@
+# CPnet constructor arguments for cyto3.
+nbase: [2, 32, 64, 128, 256]
+nout: 3
+sz: 3

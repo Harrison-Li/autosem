@@ -1,0 +1,2 @@
+{"scene_id": "train_00", "image": "train/train_00_img.png", "masks": "train/train_00_masks.png", "record": "records/train_00.json", "instances": 2, "source_directory": "train", "surface_profile": "synthetic_disks"}
+{"scene_id": "train_01", "image": "train/train_01_img.png", "masks": "train/train_01_masks.png", "record": "records/train_01.json", "instances": 2, "source_directory": "train", "surface_profile": "synthetic_disks"}

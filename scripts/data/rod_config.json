@@ -1,0 +1,108 @@
+{
+  "num_images": 5000,
+  "seed": 20261116,
+  "width": 640,
+  "height": 640,
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "particle_count_range": [
+    450,
+    600
+  ],
+  "median_diameter_px_range": [
+    21,
+    25
+  ],
+  "diameter_log_sigma_range": [
+    0.35,
+    0.5
+  ],
+  "diameter_px_limits": [
+    7,
+    65
+  ],
+  "distribution_modes": [
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "hybrid",
+    "dispersed",
+    "dispersed",
+    "clustered",
+    "gradient"
+  ],
+  "scene_profiles": [
+    "rod_domains",
+    "rod_domains",
+    "rod_domains",
+    "mixed_rod_domains",
+    "mixed_rod_domains"
+  ],
+  "size_multiplier_range": [
+    0.9,
+    8.0
+  ],
+  "density_multiplier_range": [
+    0.22,
+    0.95
+  ],
+  "electron_count_range": [
+    1200,
+    7000
+  ],
+  "read_noise_range": [
+    0.5,
+    2.0
+  ],
+  "diffuse_fraction": 0.65,
+  "attachment_probability": 0.3,
+  "minimum_center_separation_ratio": 0.72,
+  "foreground_fraction_range": [
+    0.22,
+    0.85
+  ],
+  "background_level_range": [
+    48,
+    82
+  ],
+  "particle_level_range": [
+    100,
+    145
+  ],
+  "blur_sigma_range": [
+    0.55,
+    1.15
+  ],
+  "max_attempts": 12,
+  "rod_domains": {
+    "length_px_range": [
+      22,
+      48
+    ],
+    "aspect_ratio_range": [
+      2.6,
+      4.4
+    ],
+    "domain_count_range": [
+      5,
+      13
+    ],
+    "gap_fraction_range": [
+      0.13,
+      0.32
+    ],
+    "vacancy_range": [
+      0.015,
+      0.11
+    ],
+    "mixed_fraction_range": [
+      0.25,
+      0.45
+    ]
+  }
+}

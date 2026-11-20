@@ -1,0 +1,2 @@
+# Keep bytes from the pinned source distribution, including original line endings.
+src/autosem/models/cellpose/** -text

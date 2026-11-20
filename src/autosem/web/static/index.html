@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>autosem · cyto3</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23315dd5' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23315dd5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span><h1>autosem</h1><span class="model-tag">cyto3 v2</span></div>
+    <button id="refresh-status" class="status-pill" title="刷新运行状态"><i></i><span id="model-status">正在连接…</span></button>
+  </header>
+  <main>
+    <div id="error" class="error-banner" role="alert" hidden><span id="error-text"></span><button id="dismiss-error" aria-label="关闭错误提示">×</button></div>
+    <div class="workspace">
+      <aside class="rail" aria-label="分析设置">
+        <section class="rail-section">
+          <h2><span>01</span>导入图像</h2>
+          <label class="upload" id="drop-zone"><strong><span aria-hidden="true">＋</span> 上传 SEM 图像</strong><span>PNG / JPG / TIFF</span><input id="file" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff" aria-label="上传 SEM 图像"></label>
+          <p id="image-meta" class="hint file-meta">或将图像拖入这里</p>
+        </section>
+        <section class="rail-section">
+          <h2><span>02</span>比例尺校准</h2>
+          <p id="calib-current" class="calibration-state">未标定 · 以像素计量</p>
+          <div class="row equal"><button id="btn-scalebar-detect" disabled>自动识别标尺</button><button id="btn-scalebar-manual" disabled aria-pressed="false">手动标两端</button></div>
+          <p id="scalebar-result" class="notice" role="status" hidden></p>
+          <div class="field-grid">
+            <label>线段长度 <span class="input-unit"><input id="calib-bar-px" type="number" min="0.001" step="any" placeholder="待识别" disabled><span>px</span></span></label>
+            <label>代表长度 <span class="value-unit"><input id="calib-value" type="number" min="0.000001" step="any" placeholder="如 100" disabled><select id="calib-unit" aria-label="标尺长度单位" disabled><option>nm</option><option>µm</option><option>mm</option><option>Å</option><option>pm</option></select></span></label>
+          </div>
+          <button id="btn-calib-apply" class="full" disabled>应用标尺校准</button>
+          <details class="subsection"><summary>直接输入像素尺寸</summary><div class="row"><label class="grow"><span class="input-unit"><input id="pixel-size" type="number" min="0.000001" step="any" placeholder="已知的像素尺寸" aria-label="每像素纳米数" disabled><span>nm/px</span></span></label><button id="btn-pixel-apply" disabled>应用</button></div></details>
+          <button id="btn-calib-clear" class="text-button" disabled>清除校准</button>
+          <p class="hint">核对线段和文字后应用。未标定也可分割、计数。</p>
+        </section>
+        <section class="rail-section">
+          <h2><span>03</span>分割与计数</h2>
+          <p id="model-detail" class="hint">SEM 微调 cyto3 v2</p>
+          <div class="field-grid">
+            <label>预期颗粒直径 <span class="input-unit"><input id="diameter" type="number" value="30" min="1" step="any" disabled><span>px</span></span></label>
+            <label>最小颗粒面积 <span class="input-unit"><input id="min-size" type="number" value="15" min="1" step="1" disabled><span>px²</span></span></label>
+          </div>
+          <label class="field">保留图像高度 <span class="input-unit"><input id="content-height" type="number" min="1" step="1" placeholder="完整图像" disabled><span>px</span></span></label>
+          <p class="hint">减小高度可排除底部标尺区；标尺识别仍使用完整原图。参数均为原图像素。</p>
+          <details class="subsection advanced"><summary>模型参数</summary>
+            <div class="field-grid"><label>Flow threshold<input id="flow-threshold" type="number" value="0.4" min="0" step="0.05" disabled></label><label>Cell probability<input id="cellprob-threshold" type="number" value="0" step="0.1" disabled></label></div>
+            <label class="field">推理最长边<select id="max-side" disabled><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="0">原始分辨率</option></select></label>
+            <label class="check"><input id="invert" type="checkbox" disabled>反转明暗</label>
+          </details>
+          <button id="btn-run" class="primary full run-button" disabled>开始分割与计数 <span aria-hidden="true">→</span></button>
+          <p id="run-status" class="hint" role="status">导入图像后开始分析</p>
+        </section>
+        <p class="rail-note">测量为二维投影的等效圆直径。边界颗粒计入总数，并单独标记，便于复核。</p>
+      </aside>
+      <section class="stage" aria-label="图像分析结果">
+        <div class="stage-heading"><div><h2>图像工作区</h2><p id="stage-subtitle">颗粒分割 · 计数 · 尺寸测量</p></div><details class="export-menu"><summary>导出结果 <span aria-hidden="true">↓</span></summary><div class="export-panel"><p id="export-note">完成分析后可导出</p><a id="dl-csv" aria-disabled="true" tabindex="-1" download>颗粒数据 CSV</a><a id="dl-json" aria-disabled="true" tabindex="-1" download>分析记录 JSON</a><a id="dl-tiff" aria-disabled="true" tabindex="-1" download>实例 mask TIFF · uint32</a><a id="dl-npy" aria-disabled="true" tabindex="-1" download>实例 mask NPY</a><a id="dl-overlay" aria-disabled="true" tabindex="-1" download>叠加图 PNG</a><a id="dl-bundle" aria-disabled="true" tabindex="-1" download>全部文件 ZIP</a></div></details></div>
+        <div class="toolbar" aria-label="图像显示工具">
+          <div class="zoom-controls"><button id="btn-fit" title="适应窗口（F）">适应</button><button id="btn-zoom-out" aria-label="缩小">−</button><span id="zoom-label">—</span><button id="btn-zoom-in" aria-label="放大">＋</button></div>
+          <div class="display-controls"><label class="check"><input id="show-results" type="checkbox" checked>轮廓</label><label class="check"><input id="show-ids" type="checkbox">编号</label><button id="btn-exclude-mode" aria-pressed="false" disabled>点击剔除 / 恢复</button></div>
+        </div>
+        <div id="canvas-wrap" class="canvas-wrap">
+          <canvas id="view" tabindex="0" aria-label="显微图像工作区。拖动平移，滚轮缩放；手动标尺模式下点击两个端点。"></canvas>
+          <div id="empty" class="empty"><div class="empty-symbol" aria-hidden="true">▧</div><strong>从一张 SEM 图像开始</strong><span>导入图像，校准标尺，运行 cyto3。</span></div>
+          <div id="mode-banner" class="mode-banner" role="status" hidden></div>
+          <div id="busy" class="busy" hidden><span class="spinner" aria-hidden="true"></span><p id="busy-text">处理中…</p></div>
+        </div>
+        <div class="stage-foot"><span id="hover-info">拖动平移 · 滚轮缩放 · F 适应窗口</span><span id="image-dimensions">原图坐标</span></div>
+        <div class="results">
+          <section id="model-comparison" class="model-comparison" aria-label="原始与微调模型对比" hidden>
+            <div class="result-title"><h3>模型对比</h3><span>相同图像、裁剪和推理参数</span></div>
+            <p id="comparison-note" class="hint">以下为未经人工剔除的模型结果；颗粒数差异不等同于准确率。</p>
+            <div class="comparison-grid">
+              <article class="comparison-card"><h4 id="comparison-original-label">原始 cyto3 · 未微调</h4><canvas id="comparison-original-canvas" aria-label="原始 cyto3 颗粒轮廓"></canvas><p id="comparison-original-metrics"></p><button id="review-original" class="full">查看 / 复核原始模型结果</button></article>
+              <article class="comparison-card"><h4 id="comparison-finetuned-label">SEM 微调 cyto3 v1</h4><canvas id="comparison-finetuned-canvas" aria-label="微调 cyto3 v1 颗粒轮廓"></canvas><p id="comparison-finetuned-metrics"></p><button id="review-finetuned" class="full">查看 / 复核 v1 结果</button></article>
+              <article class="comparison-card" hidden><h4 id="comparison-finetuned_v2-label">SEM 微调 cyto3 v2</h4><canvas id="comparison-finetuned_v2-canvas" aria-label="微调 cyto3 v2 颗粒轮廓"></canvas><p id="comparison-finetuned_v2-metrics"></p><button id="review-finetuned_v2" class="full">查看 / 复核 v2 结果</button></article>
+            </div>
+          </section>
+          <p id="result-model" class="result-model" hidden></p>
+          <div class="metrics" aria-label="测量摘要">
+            <div class="metric"><span>保留颗粒</span><strong id="count">—</strong><small id="count-note">等待分析</small></div>
+            <div class="metric"><span>边界颗粒</span><strong id="border-count">—</strong><small>包含在保留颗粒中</small></div>
+            <div class="metric"><span>中位等效直径</span><strong id="median">—</strong><small id="median-unit">px · 未标定</small></div>
+            <div class="metric"><span>面积覆盖率</span><strong id="coverage">—</strong><small id="inference-time">—</small></div>
+          </div>
+          <div class="result-grid">
+            <section class="distribution"><div class="result-title"><h3>粒径分布</h3><span id="hist-unit">等效圆直径 / px</span></div><canvas id="hist" aria-label="等效圆直径分布柱状图" role="img"></canvas><p class="hint">仅统计保留颗粒；校准后自动换算为 nm。</p></section>
+            <section class="inspector"><div class="result-title"><h3>颗粒复核</h3><span id="table-count">0 个实例</span></div><p class="hint" id="inspect-hint">在图中查看颗粒，或在下表取消勾选以剔除。</p><div class="table-wrap"><table><thead><tr><th>保留</th><th>ID</th><th id="diameter-heading">直径 / px</th><th id="area-heading">面积 / px²</th><th>边界</th></tr></thead><tbody id="instance-table"><tr><td colspan="5" class="table-empty">分析结果将在这里显示</td></tr></tbody></table></div><div class="pagination"><button id="table-prev" disabled aria-label="上一页">←</button><span id="table-page">—</span><button id="table-next" disabled aria-label="下一页">→</button></div></section>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>autosem <span>cyto3 · RapidOCR</span></footer>
+  </main>
+</body>
+</html>

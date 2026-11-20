@@ -1,0 +1,19 @@
+model_config: model/cyto3.yaml
+data_config: data/dataset.yaml
+pretrained: weights/cyto3-sem-26000-decoder-epoch100-6471c52a9e51
+train_scope: decoder
+epochs: 100
+optimizer:
+  name: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+schedule:
+  name: warmup_cosine
+  warmup_epochs: 5
+  min_lr_ratio: 0.1
+checkpointing:
+  output: runtime/finetune_cyto3_decoder
+  checkpoint_every: 1
+precision: float32
+device: cuda
+seed: 20261113

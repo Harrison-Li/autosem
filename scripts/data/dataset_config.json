@@ -1,0 +1,16 @@
+{
+  "num_images": 1000,
+  "seed": 20261112,
+  "width": 512,
+  "height": 512,
+  "split_ratios": [0.8, 0.1, 0.1],
+  "morphology_modes": ["tetrahedron", "sphere", "polymer_blob", "triangular_plate", "cube", "rod", "octahedron", "mixed", "mixed", "mixed", "mixed", "mixed", "mixed", "mixed"],
+  "difficulties": ["easy", "medium", "hard"],
+  "scale_um_range": [0.1, 1.0],
+  "nominal_size_px_range": [18, 70],
+  "particle_count_range": [12, 100],
+  "max_attempts": 5,
+  "minimum_visible_instances": 3,
+  "minimum_foreground_fraction": 0.01,
+  "maximum_foreground_fraction": 0.8
+}
